@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kurumsal ve modern yapılacaklar listesi uygulaması" />
+  <title>Taskly · Kurumsal Yapılacaklar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M18 33l9 9 19-21' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>Taskly</h1>
+          <span>Kurumsal Görev Yönetimi</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <p class="nav-title">Görünümler</p>
+        <button class="nav-item active" data-filter="all">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <span>Tüm Görevler</span>
+          <span class="nav-count" data-count="all">0</span>
+        </button>
+        <button class="nav-item" data-filter="today">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Bugün</span>
+          <span class="nav-count" data-count="today">0</span>
+        </button>
+        <button class="nav-item" data-filter="upcoming">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Yaklaşan</span>
+          <span class="nav-count" data-count="upcoming">0</span>
+        </button>
+        <button class="nav-item" data-filter="overdue">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Geciken</span>
+          <span class="nav-count overdue-badge" data-count="overdue">0</span>
+        </button>
+        <button class="nav-item" data-filter="completed">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Tamamlanan</span>
+          <span class="nav-count" data-count="completed">0</span>
+        </button>
+
+        <p class="nav-title">Kategoriler</p>
+        <div id="category-list" class="category-list"></div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="theme-toggle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <label class="switch" title="Karanlık / Aydınlık mod">
+            <input type="checkbox" id="theme-switch" />
+            <span class="slider"></span>
+          </label>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="view-title">Tüm Görevler</h2>
+          <p id="view-subtitle">Tüm görevlerinizi tek bir yerden yönetin.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" placeholder="Görev ara..." />
+          </div>
+          <button class="btn-primary" id="new-task-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Yeni Görev
+          </button>
+        </div>
+      </header>
+
+      <!-- Statistics -->
+      <section class="stats">
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-blue">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11H1v3h8v3l3-3-3-3zM22 4h-7V1h7v3zM22 10h-7V7h7v3zM22 16h-7v-3h7v3zM22 22h-7v-3h7v3z"/></svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Toplam Görev</span>
+            <span class="stat-value" id="stat-total">0</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-green">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Tamamlanan</span>
+            <span class="stat-value" id="stat-completed">0</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-amber">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Devam Eden</span>
+            <span class="stat-value" id="stat-pending">0</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon stat-icon-red">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="stat-body">
+            <span class="stat-label">Geciken</span>
+            <span class="stat-value" id="stat-overdue">0</span>
+          </div>
+        </div>
+        <div class="stat-card stat-progress-card">
+          <div class="stat-body full">
+            <span class="stat-label">Tamamlanma Oranı</span>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+              <span class="progress-text" id="progress-text">0%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toolbar -->
+      <section class="toolbar">
+        <div class="chips" id="priority-chips">
+          <button class="chip active" data-priority="all">Tümü</button>
+          <button class="chip" data-priority="urgent"><span class="dot dot-urgent"></span>Acil</button>
+          <button class="chip" data-priority="high"><span class="dot dot-high"></span>Yüksek</button>
+          <button class="chip" data-priority="medium"><span class="dot dot-medium"></span>Orta</button>
+          <button class="chip" data-priority="low"><span class="dot dot-low"></span>Düşük</button>
+        </div>
+        <div class="toolbar-right">
+          <select id="sort-select" class="select">
+            <option value="created-desc">Yeni → Eski</option>
+            <option value="created-asc">Eski → Yeni</option>
+            <option value="due-asc">Son Tarih (Yakın)</option>
+            <option value="priority-desc">Önceliğe Göre</option>
+            <option value="title-asc">A → Z</option>
+          </select>
+          <button class="btn-ghost" id="clear-completed-btn" title="Tamamlananları temizle">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
+            Tamamlananları Temizle
+          </button>
+        </div>
+      </section>
+
+      <!-- Task list -->
+      <section class="tasks" id="task-list"></section>
+
+      <div class="empty" id="empty-state" hidden>
+        <div class="empty-art">
+          <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <h3>Henüz görev yok</h3>
+        <p>Yeni bir görev oluşturarak başlayın.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Task modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-header">
+        <h3 id="modal-title">Yeni Görev</h3>
+        <button class="icon-btn" id="modal-close" aria-label="Kapat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </header>
+      <form id="task-form" class="modal-body" novalidate>
+        <input type="hidden" id="task-id" />
+        <div class="field">
+          <label for="task-title">Başlık</label>
+          <input type="text" id="task-title" required placeholder="Örn. Sunum slaytlarını hazırla" maxlength="120" />
+        </div>
+        <div class="field">
+          <label for="task-description">Açıklama</label>
+          <textarea id="task-description" rows="3" placeholder="Detayları buraya yazın (opsiyonel)" maxlength="600"></textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="task-category">Kategori</label>
+            <select id="task-category">
+              <option value="work">İş</option>
+              <option value="personal">Kişisel</option>
+              <option value="meeting">Toplantı</option>
+              <option value="health">Sağlık</option>
+              <option value="shopping">Alışveriş</option>
+              <option value="other">Diğer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="task-priority">Öncelik</label>
+            <select id="task-priority">
+              <option value="low">Düşük</option>
+              <option value="medium" selected>Orta</option>
+              <option value="high">Yüksek</option>
+              <option value="urgent">Acil</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="task-due">Son Tarih</label>
+            <input type="date" id="task-due" />
+          </div>
+          <div class="field">
+            <label for="task-tags">Etiketler</label>
+            <input type="text" id="task-tags" placeholder="virgülle ayırın: proje, q2, rapor" />
+          </div>
+        </div>
+      </form>
+      <footer class="modal-footer">
+        <button class="btn-ghost" id="modal-cancel" type="button">Vazgeç</button>
+        <button class="btn-primary" id="modal-save" type="button">Kaydet</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
